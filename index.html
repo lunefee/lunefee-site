@@ -43,7 +43,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&family=Inter:wght@400&family=Noto+Sans+KR:wght@400&family=Zen+Kaku+Gothic+New:wght@400&display=swap" rel="stylesheet" />
 <link rel="preload" href="assets/img/clouds.webp" as="image" type="image/webp" />
-<link rel="stylesheet" href="assets/css/style.css?v=31" />
+<link rel="stylesheet" href="assets/css/style.css?v=35" />
 </head>
 <body class="lang-ja">
 
@@ -59,6 +59,7 @@
     <a href="#concept">Concept</a>
     <a href="#lookbook">Lookbook</a>
     <a href="#characters">Characters</a>
+    <a href="#room">Room</a>
     <a href="#collection">Collection</a>
     <a class="nav__shop" href="https://lunefee.base.shop/" target="_blank" rel="noopener">Shop</a>
   </nav>
@@ -85,6 +86,7 @@
     <a href="#concept">Concept</a>
     <a href="#lookbook">Lookbook</a>
     <a href="#characters">Characters</a>
+    <a href="#room">Room</a>
     <a href="#collection">Collection</a>
     <a href="#social">Social</a>
   </nav>
@@ -207,6 +209,40 @@
     </div>
   </section>
 
+  <section class="section section--room" id="room" data-animate-group>
+    <p class="section__label">Room</p>
+    <h2 class="section__title">Lunefee&rsquo;s room</h2>
+    <p class="body body--center" data-i18n="room_body">Lunefee のスタッフの、なにげない日常をお届けします。
+窓をあけて、お部屋をのぞいてみてください。</p>
+    <a class="room__link" href="https://www.youtube.com/@staff.log_lune" target="_blank" rel="noopener" aria-label="Open the window — Lunefee&rsquo;s room on YouTube">
+      <span class="win" aria-hidden="true">
+        <svg class="win__arch" viewBox="0 0 200 104">
+          <path class="win__frame" d="M0 104V100A100 100 0 0 1 200 100V104Z"/>
+          <path class="win__glass" d="M10 100A90 90 0 0 1 190 100Z"/>
+          <g class="win__muntin">
+            <path d="M100 100L100 10M100 100L36.4 36.4M100 100L163.6 36.4M100 100L16.9 65.6M100 100L183.1 65.6"/>
+            <path d="M74 100A26 26 0 0 1 126 100" fill="none"/>
+          </g>
+          <path class="win__frame" d="M0 96H200V104H0Z"/>
+        </svg>
+        <span class="win__body">
+          <span class="win__inside">
+            <span class="win__glow"></span>
+            <span class="win__curtain win__curtain--l"></span>
+            <span class="win__curtain win__curtain--r"></span>
+            <span class="win__valance"></span>
+            <span class="win__play"><svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg></span>
+            <span class="win__yt">YouTube</span>
+          </span>
+          <span class="win__sash win__sash--l"></span>
+          <span class="win__sash win__sash--r"></span>
+        </span>
+        <span class="win__sill"></span>
+      </span>
+      <span class="room__hint">Open the window</span>
+    </a>
+  </section>
+
   <section class="section section--collection" id="collection" data-animate-group>
     <p class="section__label">Collection</p>
     <h2 class="section__title">Every piece, in one place.</h2>
@@ -304,6 +340,6 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
-<script src="assets/js/main.js?v=27"></script>
+<script src="assets/js/main.js?v=29"></script>
 </body>
 </html>

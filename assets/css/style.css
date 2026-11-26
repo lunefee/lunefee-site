@@ -850,6 +850,178 @@ html.lenis, html.lenis body{ height:auto; }
 .chara__profile dd{ margin:0 0 1.4rem; color:var(--ink-soft); font-size:.92rem; text-wrap:pretty; word-break:auto-phrase; }
 .chara__profile dd:last-child{ margin-bottom:0; }
 
+/* Lunefee's room: a closed European window → YouTube ------------ */
+.section--room{ text-align:center; border-top:1px solid var(--hairline); }
+.section--room .body{ white-space:pre-line; max-width:none; text-wrap:balance; }
+.room__link{
+  --win-w:clamp(200px, 52vw, 270px);
+  --frame:#ffffff;
+  --frame-edge:#d9dbdf;
+  --glass:rgba(206,220,230,.62);
+  --night:#1a1f2a;
+  display:inline-flex; flex-direction:column; align-items:center; gap:1.6rem;
+  margin-top:3rem; color:inherit; text-decoration:none;
+  -webkit-tap-highlight-color:transparent;
+}
+:root[data-theme="dark"] .room__link{
+  --frame:#262a32;
+  --frame-edge:#383d47;
+  --glass:rgba(120,140,160,.38);
+  --night:#06070a;
+}
+.win{
+  display:block; width:var(--win-w);
+  filter:drop-shadow(0 18px 30px rgba(17,17,17,.10)) drop-shadow(0 2px 3px rgba(17,17,17,.08));
+}
+:root[data-theme="dark"] .win{ filter:drop-shadow(0 0 34px rgba(156,202,219,.16)); }
+.win__arch{ display:block; width:100%; height:auto; margin-bottom:-1px; overflow:visible; }
+.win__frame{ fill:var(--frame); stroke:var(--frame-edge); stroke-width:.6; }
+.win__glass{ fill:var(--glass); }
+.win__muntin{ stroke:var(--frame); stroke-width:3; stroke-linecap:round; }
+.win__body{
+  position:relative; display:block;
+  aspect-ratio:200 / 236;
+  background:var(--frame);
+  border:1px solid var(--frame-edge); border-top:0;
+  padding:0 5% 5%;
+  perspective:900px;
+}
+.win__inside{
+  position:absolute; inset:0 5% 5%;
+  overflow:hidden;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.7rem;
+  background:
+    radial-gradient(1px 1px at 22% 18%, rgba(255,255,255,.9) 50%, transparent 51%),
+    radial-gradient(1px 1px at 74% 26%, rgba(255,255,255,.7) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 62% 78%, rgba(255,255,255,.8) 50%, transparent 51%),
+    radial-gradient(1px 1px at 30% 70%, rgba(255,255,255,.6) 50%, transparent 51%),
+    var(--night);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.25);
+}
+.win__glow{
+  position:absolute; inset:-20%;
+  background:radial-gradient(circle at 50% 46%, rgba(214,235,242,.55), rgba(214,235,242,.12) 38%, transparent 62%);
+  animation:winGlow 6s ease-in-out infinite;
+}
+.win__play{
+  position:relative; display:grid; place-items:center;
+  width:2.9rem; height:2.9rem; border-radius:50%;
+  border:1px solid rgba(255,255,255,.7);
+  color:#fff;
+}
+.win__play svg{ width:1.1rem; height:1.1rem; fill:currentColor; translate:1px 0; }
+.win__yt{
+  position:relative; color:#e9eef2;
+  font-family:var(--label); font-size:.62rem; letter-spacing:.42em; text-transform:uppercase;
+  padding-left:.42em;
+}
+/* the two casements, hinged on the outer jambs */
+.win__sash{
+  position:absolute; top:0; bottom:5%; width:45%;
+  box-sizing:border-box;
+  border:5px solid var(--frame);
+  outline:1px solid var(--frame-edge); outline-offset:-1px;
+  background:
+    linear-gradient(var(--frame),var(--frame)) 50% 0 / 4px 100% no-repeat,
+    linear-gradient(var(--frame),var(--frame)) 0 33.4% / 100% 4px no-repeat,
+    linear-gradient(var(--frame),var(--frame)) 0 66.6% / 100% 4px no-repeat,
+    linear-gradient(128deg, rgba(255,255,255,.55) 0 14%, transparent 14% 24%, rgba(255,255,255,.28) 24% 29%, transparent 29%),
+    var(--glass);
+  -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
+  transition:transform 1.1s var(--ease);
+  backface-visibility:hidden;
+}
+.win__sash--l{ left:5%; transform-origin:left center; }
+.win__sash--r{ right:5%; transform-origin:right center; }
+/* knobs */
+.win__sash::after{
+  content:""; position:absolute; top:50%; width:5px; height:14px; border-radius:3px;
+  background:var(--frame-edge); translate:0 -50%;
+}
+.win__sash--l::after{ right:-4px; }
+.win__sash--r::after{ left:-4px; }
+.win__sill{
+  display:block; position:relative;
+  width:112%; margin-left:-6%; height:12px;
+  background:var(--frame);
+  border:1px solid var(--frame-edge);
+  border-radius:2px;
+}
+.room__hint{
+  font-family:var(--label); font-size:.7rem; letter-spacing:.32em; text-transform:uppercase;
+  color:var(--gray);
+  padding-bottom:.35rem; border-bottom:1px solid var(--accent-deep);
+  transition:color .4s var(--ease), letter-spacing .6s var(--ease);
+}
+/* ajar on hover / focus, wide open on click */
+@media (hover:hover){
+  .room__link:hover .win__sash--l{ transform:rotateY(-84deg); }
+  .room__link:hover .win__sash--r{ transform:rotateY(84deg); }
+  .room__link:hover .room__hint{ color:var(--ink); letter-spacing:.38em; }
+}
+@media (hover:none){   /* phones: it opens a crack once it scrolls into view */
+  .anim-in .win__sash--l{ transform:rotateY(-84deg); transition-delay:.9s; }
+  .anim-in .win__sash--r{ transform:rotateY(84deg); transition-delay:.9s; }
+}
+.room__link:focus-visible{ outline:none; }
+.room__link:focus-visible .win__sash--l{ transform:rotateY(-84deg); }
+.room__link:focus-visible .win__sash--r{ transform:rotateY(84deg); }
+.room__link:focus-visible .room__hint{ color:var(--ink); }
+.room__link.is-open .win__sash--l{ transform:rotateY(-84deg); transition-delay:0s; }
+.room__link.is-open .win__sash--r{ transform:rotateY(84deg); transition-delay:0s; }
+/* white lace curtains, tied back, seen through the glass */
+.win__curtain, .win__valance{
+  --lace:rgba(255,255,255,.5);
+  position:absolute; top:0;
+  background:
+    radial-gradient(circle, var(--lace) 0 1.1px, transparent 1.5px) 0 0 / 9px 9px,
+    radial-gradient(circle, transparent 0 2.6px, rgba(255,255,255,.32) 2.8px 3.4px, transparent 3.7px) 4.5px 4.5px / 9px 9px,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.30) 0 2px, rgba(255,255,255,.10) 2px 6px, rgba(255,255,255,.22) 6px 7px, rgba(255,255,255,.06) 7px 11px),
+    rgba(255,255,255,.16);
+}
+:root[data-theme="dark"] .win__curtain, :root[data-theme="dark"] .win__valance{ --lace:rgba(255,255,255,.36); opacity:.8; }
+.win__curtain{ bottom:0; width:46%; transform-origin:50% 0; }
+.win__curtain--l{
+  left:0;
+  clip-path:polygon(0 0, 100% 0, 88% 18%, 62% 40%, 40% 56%, 37% 60%, 52% 78%, 70% 100%, 0 100%);
+  animation:curtainSway 7s ease-in-out infinite;
+}
+.win__curtain--r{
+  right:0;
+  clip-path:polygon(0 0, 100% 0, 100% 100%, 30% 100%, 48% 78%, 63% 60%, 60% 56%, 38% 40%, 12% 18%);
+  animation:curtainSway 7s ease-in-out -3.5s infinite reverse;
+}
+/* tie-backs */
+.win__curtain::after{
+  content:""; position:absolute; top:57%; height:3px; width:22%;
+  background:rgba(255,255,255,.85); border-radius:2px;
+}
+.win__curtain--l::after{ left:26%; }
+.win__curtain--r::after{ right:26%; }
+/* scalloped valance across the top */
+.win__valance{
+  left:0; right:0; height:15%;
+  -webkit-mask:
+    linear-gradient(#000,#000) top / 100% calc(100% - 6px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 6px, transparent 6.5px) bottom / 12px 6px repeat-x;
+          mask:
+    linear-gradient(#000,#000) top / 100% calc(100% - 6px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 6px, transparent 6.5px) bottom / 12px 6px repeat-x;
+}
+/* a breeze comes in when the window opens */
+@media (hover:hover){
+  .room__link:hover .win__curtain{ animation-duration:2.6s; }
+}
+.room__link.is-open .win__curtain{ animation-duration:1.8s; }
+@keyframes curtainSway{
+  0%,100%{ transform:skewX(0deg); }
+  50%{ transform:skewX(1.6deg) scaleX(1.02); }
+}
+@keyframes winGlow{
+  0%,100%{ opacity:.75; }
+  50%{ opacity:1; }
+}
+
 /* social --------------------------------------------- */
 .section--social{ border-top:1px solid var(--hairline); }
 .section--social .section__title{ font-family:var(--label); font-weight:400; letter-spacing:.14em; }
@@ -979,6 +1151,7 @@ html.lenis, html.lenis body{ height:auto; }
   .lb__frame .lb__px{ inset:0; height:100%; transform:none; }
   .chara__fig img, .chara__talk.is-hop{ animation:none !important; }
   .intro{ display:none; }
+  .win__glow, .win__curtain{ animation:none; }
   /* static: show one phrase pair instead of wrapping the whole loop into a block */
   .marquee__track{ animation:none; width:auto; flex-direction:column; gap:.6rem; padding-inline:var(--gutter); text-align:center; }
   .marquee__track > *{ margin-right:0; }

@@ -22,6 +22,7 @@
       concept_body: 'Full or waning, the moon is always the moon.\nYour true self lives in the small choices of everyday life —\nwhat you wear, what you keep close.\nWhat we make is\na monochrome world that stays\nquietly close to that self.',
       collection_body: 'Browse every item on the official online store.',
       social_body: 'Daily fragments and new arrivals, shared on social.',
+      room_body: 'Little everyday moments from the Lunefee staff.\nOpen the window and take a peek inside.',
       lune_personality: 'Quiet and reserved. Gentle at heart — can\u2019t leave anyone in trouble alone.',
       lune_favorite: 'Sweet cakes',
       fee_personality: 'Bright and a little airheaded. Hungry for fun and curious about everything.',
@@ -32,6 +33,7 @@
       concept_body: '満ちる夜も欠ける夜も、月はいつも月のまま。\n着るもの、そばに置くもの、暮らしの小さな選択のひとつひとつに、\nあなたらしさが宿ります。\n私たちがつくるのは、\nその「らしさ」にそっと寄り添う\nモノトーンの世界です。',
       collection_body: 'すべてのアイテムは公式オンラインストアでご覧いただけます。',
       social_body: '日々の断片と入荷のお知らせは SNS で。',
+      room_body: 'Lunefee のスタッフの、なにげない日常をお届けします。\n窓をあけて、お部屋をのぞいてみてください。',
       lune_personality: '控えめでおとなしい性格。やさしくて、困っている人を放っておけない。',
       lune_favorite: '甘いケーキ',
       fee_personality: '明るくて天然。楽しいことに貪欲で、何事にも好奇心旺盛。',
@@ -42,6 +44,7 @@
       concept_body: '차오르든 기울든 달은 언제나 달입니다.\n무엇을 입고 무엇을 곁에 두는지, 일상의 작은 선택 하나하나에\n당신다움이 깃듭니다.\n우리가 만드는 것은\n그 ‘나다움’에 조용히 곁하는\n모노톤의 세계입니다.',
       collection_body: '모든 아이템은 공식 온라인 스토어에서 만나보실 수 있습니다.',
       social_body: '일상의 조각과 입고 소식은 SNS에서.',
+      room_body: 'Lunefee 스태프의 소소한 일상을 전해드려요.\n창문을 열고 방 안을 살짝 들여다보세요.',
       lune_personality: '조용하고 얌전한 성격. 다정해서 곤란한 사람을 그냥 지나치지 못한다.',
       lune_favorite: '달콤한 케이크',
       fee_personality: '밝고 엉뚱한 천연. 즐거운 일에 욕심이 많고 무엇이든 호기심 가득.',
@@ -381,7 +384,7 @@
 
   /* ---------- staggered reveals ----------------------------- */
   var SEL = '.section__label,.section__title,.lead,.body,.note,.btn,' +
-            '.card,.chara,' +
+            '.card,.chara,.room__link,' +
             '.footer__wordmark,.footer__links,.footer__copy';
 
   var groups = [];
@@ -403,6 +406,15 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     groups.forEach(function (g) { io.observe(g); });
+  }
+
+  /* ---------- Lunefee's room: swing the window wide on click ---- */
+  var roomLink = document.querySelector('.room__link');
+  if (roomLink) {
+    roomLink.addEventListener('click', function () {
+      roomLink.classList.add('is-open');
+      setTimeout(function () { roomLink.classList.remove('is-open'); }, 2200);
+    });
   }
 
   /* ---------- hero stardust canvas -------------------------- */

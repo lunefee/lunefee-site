@@ -749,26 +749,32 @@ html.lenis, html.lenis body{ height:auto; }
 
 /* member ------------------------------------------------ */
 .section--member{ text-align:center; border-top:1px solid var(--hairline); }
-.members{
-  display:flex; flex-wrap:wrap; justify-content:center;
-  gap:clamp(2.2rem, 6vw, 5rem);
-  margin-top:3rem;
+.passes{
+  display:grid; grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:clamp(1rem, 2.6vw, 2rem);
+  max-width:920px; margin:3rem auto 0;
 }
-.member{ width:min(240px, 100%); display:flex; flex-direction:column; align-items:center; gap:.55rem; }
-.member__avatar{
-  display:grid; place-items:center;
-  width:clamp(110px, 12vw, 140px); aspect-ratio:1; border-radius:50%;
-  border:1px solid var(--hairline); background:var(--paper-dim);
-  font-family:var(--label); font-weight:300; font-size:2rem; letter-spacing:.1em; text-indent:.1em; color:var(--gray);
-  margin-bottom:.6rem;
+.pass{
+  position:relative; display:block; margin:0;
+  border-radius:clamp(10px, 1.4vw, 16px); overflow:hidden;
+  box-shadow:0 10px 30px rgba(17,17,17,.10), 0 1px 3px rgba(17,17,17,.08);
+  transition:transform .6s var(--ease), box-shadow .6s var(--ease);
 }
-.member__name{ font-family:var(--label); font-weight:400; font-size:1.05rem; letter-spacing:.16em; text-indent:.16em; }
-.member__role{
-  font-family:var(--label); font-size:.6rem; letter-spacing:.32em; text-indent:.32em; text-transform:uppercase; color:var(--gray);
+.pass__img{ display:block; width:100%; height:auto; }
+.pass--link:hover{ transform:translateY(-6px) rotate(-.6deg); box-shadow:0 18px 40px rgba(17,17,17,.16), 0 2px 6px rgba(17,17,17,.1); }
+.pass--link:focus-visible{ outline:1px solid var(--ink); outline-offset:4px; }
+.pass__x{
+  position:absolute; right:4%; bottom:5%;
+  font-family:var(--label); font-size:clamp(.52rem, .9vw, .64rem); letter-spacing:.14em;
+  padding:.42rem .8rem .4rem; border-radius:999px;
+  color:#111; background:rgba(255,255,255,.82);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border:1px solid rgba(17,17,17,.12);
+  transition:background .4s var(--ease), color .4s var(--ease);
 }
-.member__msg{ font-size:.82rem; line-height:1.9; color:var(--ink-soft); margin-top:.4rem; }
-:root[data-theme="dark"] .member__avatar{ background:rgba(250,250,250,.05); border-color:rgba(250,250,250,.18); }
-:root[data-theme="dark"] .member__msg{ color:var(--gray-light); }
+.pass--link:hover .pass__x{ background:#111; color:#fff; }
+:root[data-theme="dark"] .pass{ box-shadow:0 10px 30px rgba(0,0,0,.45); }
+@media (max-width:600px){ .passes{ grid-template-columns:1fr; max-width:420px; } }
 
 /* characters ----------------------------------------- */
 .section--characters{ text-align:center; border-top:1px solid var(--hairline); }

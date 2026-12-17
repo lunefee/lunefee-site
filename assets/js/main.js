@@ -18,8 +18,6 @@
   /* ---------- i18n (only the switchable body sentences) --------- */
   var I18N = {
     en: {
-      member1_msg: 'A short message goes here.',
-      member2_msg: 'A short message goes here.',
       hero_sub: 'Like the phases of the moon, every version of you is still you.',
       concept_body: 'Full or waning, the moon is always the moon.\nYour true self lives in the small choices of everyday life —\nwhat you wear, what you keep close.\nWhat we make is\na monochrome world that stays\nquietly close to that self.',
       collection_body: 'Browse every item on the official online store.',
@@ -31,8 +29,6 @@
       fee_favorite: 'Hamburgers'
     },
     ja: {
-      member1_msg: 'ここにひとことが入ります。',
-      member2_msg: 'ここにひとことが入ります。',
       hero_sub: '月の満ち欠けのように、どんな日の自分も自分。',
       concept_body: '満ちる夜も欠ける夜も、月はいつも月のまま。\n着るもの、そばに置くもの、暮らしの小さな選択のひとつひとつに、\nあなたらしさが宿ります。\n私たちがつくるのは、\nその「らしさ」にそっと寄り添う\nモノトーンの世界です。',
       collection_body: 'すべてのアイテムは公式オンラインストアでご覧いただけます。',
@@ -44,8 +40,6 @@
       fee_favorite: 'ハンバーガー'
     },
     ko: {
-      member1_msg: '여기에 한마디가 들어갑니다.',
-      member2_msg: '여기에 한마디가 들어갑니다.',
       hero_sub: '달이 차고 기울듯, 어떤 날의 나도 결국 나.',
       concept_body: '차오르든 기울든 달은 언제나 달입니다.\n무엇을 입고 무엇을 곁에 두는지, 일상의 작은 선택 하나하나에\n당신다움이 깃듭니다.\n우리가 만드는 것은\n그 ‘나다움’에 조용히 곁하는\n모노톤의 세계입니다.',
       collection_body: '모든 아이템은 공식 온라인 스토어에서 만나보실 수 있습니다.',
